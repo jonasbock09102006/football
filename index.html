@@ -99,7 +99,7 @@ details{margin-top:8px}summary{cursor:pointer;color:var(--mute);padding:8px 0}
 <section class="view" id="v-po"><div class="panel"><h2>Playoffs</h2><p class="note">Simuliert die offenen Spiele und danach die Playoffs (Wild Card bis Super Bowl) viele Male.</p>
  <div class="act"><button id="runPO">▶ Playoffs simulieren</button></div>
  <p class="note" id="poInfo"></p><div style="overflow-x:auto" id="poTable"></div></div></section>
-<style>#gWrap{position:relative;margin:8px 0}#gJoy{position:absolute;left:8px;bottom:8px;width:31%;max-width:130px;aspect-ratio:1;border-radius:50%;background:#0007;border:2px solid #fff8;touch-action:none;user-select:none}#gJoy i{position:absolute;inset:28%;border-radius:50%;background:#f5b83d;border:2px solid #fff;pointer-events:none}#gSnapF{position:absolute;right:8px;bottom:8px;width:22%;max-width:96px;aspect-ratio:1;border-radius:50%;padding:0;font-weight:800;font-size:15px;border:3px solid #fff;touch-action:manipulation}#gSnapF:disabled{opacity:.4}#gWrap.swap #gJoy{left:auto;right:8px}#gWrap.swap #gSnapF{right:auto;left:8px}.ro{display:grid;grid-template-columns:36px 1fr 70px;gap:6px;align-items:center;margin:4px 0}.ro input{min-width:0;width:100%}nav{overflow-x:auto}nav button{flex:none;font-size:13px!important;padding-left:5px!important;padding-right:5px!important}#gPad{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}#gPad button{padding:14px 0;touch-action:none;user-select:none}.rcv{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:6px 0}.rcv[hidden]{display:none}.rcv button{background:#0b2a55;color:#fff;border:3px solid #fff;font-size:17px;padding:12px 0;touch-action:manipulation}.tabs{grid-column:1/-1;display:flex;gap:4px}.bk .tabs button{flex:1;padding:8px 2px;min-height:40px;font-size:12px}.bk{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}.bk button{background:#0b2a55;color:#fff;border:2px solid #3a5a8a;padding:4px;font-size:11px;line-height:1.2}.bk button.on{border-color:#ffd21f;box-shadow:0 0 0 2px #ffd21f}.bk svg{display:block;width:100%;background:#2f7d43;border-radius:6px;margin-bottom:4px}</style><section class="view" id="v-game"><div class="panel"><h2>Spielen</h2>
+<style>#gWrap{position:relative;margin:8px 0}#gJoy{position:absolute;left:8px;bottom:8px;width:34%;max-width:130px;aspect-ratio:1;border-radius:50%;background:#0007;border:2px solid #fff8;touch-action:none;user-select:none}#gJoy i{position:absolute;inset:28%;border-radius:50%;background:#f5b83d;border:2px solid #fff;pointer-events:none}#gSnapF{position:absolute;right:8px;bottom:8px;width:22%;max-width:96px;aspect-ratio:1;border-radius:50%;padding:0;font-weight:800;font-size:15px;border:3px solid #fff;touch-action:manipulation}#gSnapF:disabled{opacity:.4}#gWrap.swap #gJoy{left:auto;right:8px}#gWrap.swap #gSnapF{right:auto;left:8px}.ro{display:grid;grid-template-columns:36px 1fr 70px;gap:6px;align-items:center;margin:4px 0}.ro input{min-width:0;width:100%}nav{overflow-x:auto}nav button{flex:none;font-size:13px!important;padding-left:5px!important;padding-right:5px!important}#gPad{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}#gPad button{padding:14px 0;touch-action:none;user-select:none}.rcv{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:6px 0}.rcv[hidden]{display:none}.rcv button{background:#0b2a55;color:#fff;border:3px solid #fff;font-size:17px;padding:12px 0;touch-action:manipulation}.tabs{grid-column:1/-1;display:flex;gap:4px}.bk .tabs button{flex:1;padding:8px 2px;min-height:40px;font-size:12px}.bk{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}.bk button{background:#0b2a55;color:#fff;border:2px solid #3a5a8a;padding:4px;font-size:11px;line-height:1.2}.bk button.on{border-color:#ffd21f;box-shadow:0 0 0 2px #ffd21f}.bk svg{display:block;width:100%;background:#2f7d43;border-radius:6px;margin-bottom:4px}</style><section class="view" id="v-game"><div class="panel"><h2>Spielen</h2>
 <div class="g2"><div><label for="gMe">Dein Team</label><select id="gMe"></select></div><div><label for="gOp">Gegner (Computer)</label><select id="gOp"></select></div>
 <div><label for="gMode">Modus</label><select id="gMode"><option value="game">Ganzes Spiel</option><option value="test">Spielzüge testen</option></select></div><div><label for="gLen">Viertellänge</label><select id="gLen"><option value="300">5 Minuten</option><option value="900">15 Minuten</option></select></div></div>
 <div class="act"><button id="gNew">▶ Neues Spiel</button></div></div>
@@ -547,15 +547,15 @@ function passSim(off,def,play,call,dbl){const d=Dd[call],e=(custom[off][0]-custo
  if(ZC[call])ZC[call].forEach(([x,z,r],i)=>D.push({zone:[x,z],r,i,pos:[x*.9,z>14?Math.min(z,12):4.5]}));
  else{IDS.forEach(man);DEEPMAN[call].forEach(([x,z,r])=>D.push({zone:[x,z],r,pos:[x*.7,Math.min(z,11)],i:D.length}))}
  if(dbl){const free=D.find(q=>q.zone&&q.man!==dbl);if(free){free.man=dbl;free.zone=null;free.help=1}}
- const RU=[[-4.6,.8],[-1.6,.8],[1.6,.8],[4.6,.8],...({safb:[[5,11]],edge:[[9,2]],over:[[6,3],[8,2]]}[call]||[[0,4],[3,4],[-3,4]])].slice(0,4+bl),Q=[0,-5];let me=null;
+ const RU=[[-4.6,.8],[-1.6,.8],[1.6,.8],[4.6,.8],...({safb:[[5,11]],edge:[[9,2]],over:[[6,3],[8,2]]}[call]||[[0,4],[3,4],[-3,4]])].slice(0,4+bl),Q=[0,-5];let me=null,keeper=null;
  const pocket=Math.max(1.5,3.7-bl*.55-d[6]*3+e*1.5+rnd(-.5,.8)),track=[];let t=0,thrown=null,res=null,after=0;
  const spd=(custom[def][1]-50)/60,rs=(custom[off][0]-50)/60;
  const move=(o,to,v)=>{const n=dist(o,to),k=Math.min(1,v*DT/(n||1));o[0]+=(to[0]-o[0])*k;o[1]+=(to[1]-o[1])*k};
  const sim={rc,D,track,pocket,get t(){return t},get res(){return res},get thrown(){return thrown},
  open(k){return Math.min(...D.map(q=>dist(q.pos,rc[k].pos)))},
- step(){t+=DT;const jam=call==="press"||call==="brk"?.3:0;
+ step(){t+=DT;if(keeper)return keep_();const jam=call==="press"||call==="brk"?.3:0;
   for(const k of IDS){const r=rc[k];if(thrown&&res.rec===k&&t>=thrown.at)continue;const d0=Math.max(0,t-(Math.abs(SP[k][0])>9?jam:0))*(7.4+rs)*(1+mod(off,k)*.35)*(r.n==="scr"?.5:1);const q=along(r.p,d0/(r.len||1));r.go=dist(q,r.pos)>.05;r.pos=q;(r.h||=[]).push(q)}
-  if(!thrown){Q[0]+=ctl.x*(noTap?0:5)*DT;Q[1]=Math.max(-12,Math.min(-1,Q[1]+ctl.z*(noTap?0:4)*DT))}me||=D.find(q=>q.zone)||D[4];
+  if(!thrown&&sim.user){Q[0]=clamp(Q[0]+ctl.x*7*DT,-26,26);Q[1]=Math.max(-14,Q[1]+ctl.z*(ctl.z>0?7.2:5)*DT);if(Q[1]>0){keeper={t0:t,done:0};thrown={keeper:1,at:t,done:1,t0:t,fl:1,to:[0,0]};return keep_()}}me||=D.find(q=>q.zone)||D[4];
   for(const q of D){let to,v=7.1+spd;
    if(noTap&&q===me&&(ctl.x||ctl.z)){move(q.pos,[q.pos[0]+ctl.x*5,q.pos[1]+ctl.z*5],7.8);continue}
    if(thrown&&q.brk&&t>thrown.t0+.3){const n=dist(q.pos,thrown.to)||1,gap=.9;to=[thrown.to[0]+(q.pos[0]-thrown.to[0])/n*gap,thrown.to[1]+(q.pos[1]-thrown.to[1])/n*gap]}
@@ -565,11 +565,11 @@ function passSim(off,def,play,call,dbl){const d=Dd[call],e=(custom[off][0]-custo
     else{const n=near.sort((a,b)=>dist(a,q.pos)-dist(b,q.pos))[0];to=n&&t>.6?[(n[0]*2+zx)/3,(n[1]*2+zz)/3+.5]:[zx,zz];v-=.6}
     if(t<.3)to=q.pos}
    move(q.pos,to,v)}
-  RU.forEach((p,i)=>{if(!thrown)move(p,Q,(i<4?5.5/pocket:6.5/pocket)*(1+(i>3)*.1))});
+  RU.forEach((p,i)=>{if(!thrown)move(p,Q,(sim.user&&t>pocket?6.2:i<4?5.5/pocket:6.5/pocket)*(1+(i>3)*.1))});
   if(thrown){after+=DT;
    if(!thrown.done&&t>=thrown.at){thrown.done=1;sim.judge()}
    if(thrown.done&&res.type==="complete"){const r=rc[res.rec],k=Math.min(1,(t-thrown.at)/1.1);r.pos=[thrown.to[0]+Math.sin(k*6)*(k<1),thrown.to[1]+(res.yards-thrown.to[1])*k];r.go=k<1}}
-  else if(t>=pocket){const esc=Math.random()<(bl?.15:.35);res=esc?{type:"scramble",yards:Math.round(rnd(0,11)),rec:"X",air:0}:{type:"sack",yards:-Math.round(rnd(4,9)),rec:"X",air:0};thrown={at:t,done:1,from:[...Q],to:[0,res.yards],fl:.1}}
+  else if(sim.user?t>.8&&RU.some(p=>dist(p,Q)<.8):t>=pocket){const esc=Math.random()<(bl?.15:.35);res=esc?{type:"scramble",yards:Math.round(rnd(0,11)),rec:"X",air:0}:{type:"sack",yards:-Math.round(rnd(4,9)),rec:"X",air:0};thrown={at:t,done:1,from:[...Q],to:[0,res.yards],fl:.1}}
   sim.record()},
  record(){const off_={};IDS.forEach(k=>off_[k]=[...rc[k].pos,rc[k].go,k]);let qb=[Q[0],Q[1]+Math.max(0,4-t*5),t<.8,"QB"],ball=null,car=null;
   if(res&&(res.type==="sack"||res.type==="scramble")){const k=Math.min(1,(t-thrown.at)/.9);qb=[res.type==="sack"?0:5*k,-5+(res.yards+5)*k,k<1,"QB"];car=qb;if(k>=1)qb[4]=1}
@@ -591,21 +591,30 @@ function passSim(off,def,play,call,dbl){const d=Dd[call],e=(custom[off][0]-custo
   res.sep=sep;res.pressure=thrown.pr;const bonus=(mod(off,k)+mod(off,"QB"))*.5;
   if(r<it*(1-mod(off,"QB")*3))Object.assign(res,{type:"int",yards:air});else if(r>it+(c+bonus)*(1-it))Object.assign(res,{type:"inc"});
   else{let y=scr?rnd(-2,9)+(d[1]==="Blitz"?3:0):air+rnd(0,Math.min(sep*1.6,8));if(Math.random()<.06)y+=rnd(10,30);Object.assign(res,{type:"complete",yards:Math.round(y),out:Math.abs(thrown.to[0])>11&&Math.random()<.35})}},
- get over(){return !!thrown&&t>thrown.at+(res.type==="complete"?1.6:.9)},
+ get over(){if(keeper)return !!keeper.done&&t>keeper.done+.7;return !!thrown&&t>thrown.at+(res.type==="complete"?1.6:.9)},
  /* Computer wirft: erst nach dem Routenbruch, auf den freiesten Mann */
  auto(pref){const when=Math.min(pocket-.1,{Kurz:1.1,Mittel:1.8,Tief:2.6}[O[play][1]]+rnd(-.2,.4));if(!thrown&&t>=when){const el=IDS.filter(k=>rc[k].n!=="blk"&&(play!=="scrn"||k==="RB")&&(play!=="wrs"||k==="X"));
    const score=k=>Math.min(4,sim.open(k))+(/flat|blk/.test(rc[k].n)?0:1.4)+Math.max(0,rc[k].pos[1])*({Kurz:.12,Mittel:.2,Tief:.22}[O[play][1]])+rnd(0,1.5);sim.throwTo(el.includes(pref)?pref:el.map(k=>[score(k),k]).sort((a,b)=>b[0]-a[0])[0][1])}}};
- const res_air=()=>Math.max(0,res.air);sim.record();return sim}
+ sim.ctlPos=()=>sim.user?(thrown&&!keeper?null:Q):me?.pos;
+ const res_air=()=>Math.max(0,res.air);
+ function keep_(){const k=keeper,goal=G?100-G.yl:65,all=[...RU,...D.map(q=>q.pos)];
+  if(!k.done){const free=!ctl.x&&!ctl.z;Q[0]+=ctl.x*7.6*DT;Q[1]+=(free?1:ctl.z)*7.6*DT;
+   all.forEach((p,i)=>{if(t-k.t0>(i<4?.1:.35)&&!(k.stun?.[i]>t)){move(p,[Q[0],Q[1]+(p[1]>Q[1]+3?Math.min(5,dist(p,Q)*.4):0)],i<4?5.8:7.1+spd);
+    if(!k.done&&dist(p,Q)<.9){if(Math.random()<.2)(k.stun||={})[i]=t+1.2;else k.done=t}}});
+   const slide=ctl.z<-.5&&Q[1]>1;if(!k.done&&(slide||Q[1]>=goal||Math.abs(Q[0])>26.6))k.done=t;
+   if(k.done)res={type:!slide&&Q[1]<goal&&Math.abs(Q[0])<=26.6&&Math.random()<.012?"fumble":"scramble",yards:Math.round(Math.min(Q[1],goal)),rec:"QB",air:0,out:Math.abs(Q[0])>26.6}}
+  const run_=!k.done,qb=[Q[0],Q[1],run_,"●"];if(k.done)qb[4]=1;
+  track.push({o:[...[-3.6,-1.8,0,1.8,3.6].map(x=>[x,-1.4,false,""]),qb,...IDS.map(n=>[...rc[n].pos,run_,n])],d:all.map(p=>[p[0],p[1],run_,""]),ball:[Q[0]+.4,k.done?.3:1.2,Q[1]]})}sim.record();return sim}
 function resolve(off,def,play,tgt,call,dbl){if(play==="kneel"||play==="spike")return runRes(off,def,play,tgt,call,dbl);if(!isPass(play)){const r=runSim(off,def,play,call);while(!r.over)r.step();return {...r.res,track:r.track}}const s=passSim(off,def,play,call,dbl);while(!s.over&&s.t<9){s.auto(tgt);s.step()}return {...s.res,track:s.track}}
 function frame(a,t){const tr=a.res.track;if(!tr)return runFrame(a,t);const f=tr[Math.min(tr.length-1,t/DT|0)];return {...f,end:(tr.length-1)*DT}}
 /* Spieler während des Spielzugs wählen */
 let liveSim=null;
 const openCol=s=>s>3?"#3ddc6a":s>1.6?"#ffd21f":"#ff5a4a";
 function throwNow(k){if(!noTap&&liveSim&&liveSim.throwTo(k))$("gRcv").hidden=true}
-function live(sim,pref,done){cancelAnimationFrame(raf);liveSim=sim;$("gSnap").disabled=true;$("gRcv").hidden=false;$("gCv").scrollIntoView({block:"center"});
+function live(sim,pref,done){cancelAnimationFrame(raf);liveSim=sim;sim.user=!noTap;$("gSnap").disabled=true;$("gRcv").hidden=false;$("gCv").scrollIntoView({block:"center"});
  $("gRcv").innerHTML=IDS.map(k=>`<button type="button" data-r="${k}">${k} ${esc(short(G.poss?G.op:G.me,k))}</button>`).join("");$("gRcv").querySelectorAll("button").forEach(b=>b.onpointerdown=b.onclick=()=>throwNow(b.dataset.r));
  let last=performance.now(),acc=0;const step=now=>{acc+=Math.min(.1,(now-last)/1000)*.65;last=now;while(acc>=DT&&!sim.over){acc-=DT;if(pref&&!sim.thrown)sim.auto(pref);sim.step()}
-  const f=sim.track[sim.track.length-1],mark=sim.thrown?null:Object.fromEntries(IDS.map(k=>[k,openCol(sim.open(k))]));cz=f.ball?lerp(0,f.ball[2],.8):0;if(cz<0)cz=0;draw(f.o,f.d,f.ball,mark);
+  const f=sim.track[sim.track.length-1],mark=sim.thrown?null:Object.fromEntries(IDS.map(k=>[k,openCol(sim.open(k))]));cz=f.ball?lerp(0,f.ball[2],.8):0;if(cz<0)cz=0;draw(f.o,f.d,f.ball,mark);{const p=sim.ctlPos();if(p&&!sim.over){const q=P(p[0],0,p[1]);c.strokeStyle="#00e5ff";c.lineWidth=3;c.beginPath();c.ellipse(q[0],q[1],q[2]*1.1,q[2]*.42,0,0,7);c.stroke()}}
   if(mark)$("gRcv").querySelectorAll("button").forEach(b=>b.style.borderColor=mark[b.dataset.r]);else $("gRcv").hidden=true;
   if(!sim.over)raf=requestAnimationFrame(step);else{liveSim=null;$("gSnap").disabled=false;done({...sim.res,track:sim.track})}};raf=requestAnimationFrame(step)}
 $("gCv").onpointerdown=ev=>{if(!liveSim||liveSim.thrown)return;const r=$("gCv").getBoundingClientRect(),x=(ev.clientX-r.left)/r.width*720,y=(ev.clientY-r.top)/r.height*480;
@@ -625,17 +634,17 @@ function runSim(off,def,play,call){const o=O[play],d=Dd[call],e=(custom[off][0]-
  step(){t+=DT;const c=C.pos;
   for(const b of [...B,...WR])if(b.t)move(b.pos,b.t.pos[0]+(b.t.pos[0]>gap?.5:-.5),b.t.pos[1]-.6,b.ol?4.5:6.5);
   if(!done){if(t>o[4]){let x=t<o[4]+.6?gap*.6:gap,z=c[1]+5;
-     if(ctl.x||ctl.z){x=c[0]+ctl.x*6;if(ctl.z<0)z=c[1]+1.5}else if(c[1]>-1){const n=D.filter(q=>!q.by&&q.pos[1]>c[1]-.5&&dist(q.pos,c)<4)[0];x=n?c[0]+(c[0]>n.pos[0]?3:-3):c[0]+(gap-c[0])*.1}
+     if(sim.user&&(ctl.x||ctl.z)){x=c[0]+ctl.x*6;z=c[1]+ctl.z*6}else if(c[1]>-1){const n=D.filter(q=>!q.by&&q.pos[1]>c[1]-.5&&dist(q.pos,c)<4)[0];x=n?c[0]+(c[0]>n.pos[0]?3:-3):c[0]+(gap-c[0])*.1}
      else z=Math.abs(x-c[0])>4?c[1]+1.5:c[1]+5;
      move(c,x,z,(mod(off,id)*1.5)+(c[1]<0?7.0:7.8)+e)}else move(c,st[0]*.4,-4,4);
    for(const q of D){if(q===sim.me&&noTap&&(ctl.x||ctl.z)){move(q.pos,q.pos[0]+ctl.x*5,q.pos[1]+ctl.z*5,7.8);if(q.by&&q.by.t===q)q.hold-=DT}
     else if(q.by&&t<q.hold){const b=q.by;move(q.pos,q.pos[0]+(q.pos[0]>gap?1:-1),q.pos[1]+(e>0?1:.2),1.1+Math.max(0,e)*2)}
-    else{if(q.by){q.by.t=null;q.by=null}if(t>(q.dl?.3:react)&&!(t<q.stun)){const lead=Math.min(1,dist(q.pos,c)/12);move(q.pos,c[0]+ctl.x*lead,c[1]+(q.pos[1]>c[1]+3?Math.min(6,dist(q.pos,c)*.45):0),q.v)}}
+    else{if(q.by){q.by.t=null;q.by=null}if(t>(q.dl?.3:react)&&!(t<q.stun)){const lead=Math.min(1,dist(q.pos,c)/12);move(q.pos,c[0]+(sim.user?ctl.x*lead:0),c[1]+(q.pos[1]>c[1]+3?Math.min(6,dist(q.pos,c)*.45):0),q.v)}}
     if(!done&&!(t<q.stun)&&dist(q.pos,c)<(q.by&&t<q.hold?.3:.9)){if(Math.random()<.24+e*.3+mod(off,id)*.5)q.stun=t+1.2;else end(Math.random()<.012?"fumble":"run",c[1])}}
    if(!done){if(c[1]>=goal)end("run",goal);else if(play==="snk"&&c[1]>=sneak)end("run",c[1]);else if(Math.abs(c[0])>26.6||t>12)end("run",c[1])}}
   const run_=!done,carry=[c[0],c[1],run_,"●"];if(done)carry[4]=1;const mv=p=>[p.pos[0],p.pos[1],run_,""];
   const qb=id==="QB"?carry:[0,-4.2,0,"QB"];track.push({o:[...B.map(mv),qb,...(id==="QB"?[]:[carry]),...WR.map(mv)],d:D.map(mv),ball:[c[0]+.4,done?.3:1.2,c[1]]})}};
- sim.step();return sim}
+ sim.ctlPos=()=>sim.user?C.pos:sim.me.pos;sim.step();return sim}
 /* Ton */
 function snd(cheer){try{ac||=new AudioContext();const n=cheer?1.4:.18,b=ac.createBuffer(1,ac.sampleRate*n,ac.sampleRate),a=b.getChannelData(0);for(let i=0;i<a.length;i++){const k=i/a.length;a[i]=cheer?(Math.random()-.5)*.35*Math.sin(Math.PI*k):Math.sin(i*2*Math.PI*2300/ac.sampleRate)*.12*(1-k)}const q=ac.createBufferSource();q.buffer=b;q.connect(ac.destination);q.start()}catch(e){}}
 /* Regeln: Kickoff, Conversion, Timeout, Speichern */
@@ -646,7 +655,7 @@ $("gTO").onclick=()=>{if(!G.refund||G.pen)return;G.to[0]--;G.clock+=G.refund;G.r
 $("gLoad").onclick=()=>{try{const x=JSON.parse(localStorage.getItem("gl_game"));if(!x)throw 0;G=x;$("gMe").value=x.me;$("gOp").value=x.op;$("gMode").value="game";$("gPen").innerHTML="";anim=null;hud();still();books();extras();$("gTxt").textContent="Spiel fortgesetzt."}catch(e){$("gTxt").textContent="Kein gespeichertes Spiel gefunden."}};
 $("gCam").onclick=()=>{cam=(cam+1)%3;if(!liveSim)still()};
 {const J=$("gJoy"),K=J.firstElementChild;let id=null;
- const set=ev=>{const r=J.getBoundingClientRect(),R=r.width/2;let x=(ev.clientX-r.left-R)/R,y=(ev.clientY-r.top-R)/R;const L=Math.hypot(x,y);if(L>1){x/=L;y/=L}K.style.transform=`translate(${x*R*.6}px,${y*R*.6}px)`;ctl.x=Math.abs(x)<.2?0:x;ctl.z=Math.abs(y)<.2?0:-y},stop=()=>{id=null;ctl.x=ctl.z=0;K.style.transform=""};
+ const set=ev=>{const r=J.getBoundingClientRect(),R=r.width/2;let x=(ev.clientX-r.left-R)/R,y=(ev.clientY-r.top-R)/R;const L=Math.hypot(x,y);if(L>1){x/=L;y/=L}K.style.transform=`translate(${x*R*.6}px,${y*R*.6}px)`;ctl.x=Math.abs(x)<.15?0:x;ctl.z=Math.abs(y)<.15?0:-y},stop=()=>{id=null;ctl.x=ctl.z=0;K.style.transform=""};
  J.onpointerdown=ev=>{ev.preventDefault();id=ev.pointerId;try{J.setPointerCapture(id)}catch(e){}set(ev)};J.onpointermove=ev=>{if(ev.pointerId===id)set(ev)};J.onpointerup=J.onpointercancel=J.onlostpointercapture=stop;
  const B=$("gSnapF"),A=$("gSnap"),sync=()=>{B.disabled=A.disabled;B.hidden=A.hidden};B.onclick=()=>A.click();new MutationObserver(sync).observe(A,{attributes:true});sync();
  const W=$("gWrap"),side=v=>W.classList.toggle("swap",v);try{side(localStorage.getItem("gl_side")==="1")}catch(e){};$("gSide").onclick=()=>{const v=!W.classList.contains("swap");side(v);try{localStorage.setItem("gl_side",v?1:0)}catch(e){}}}
@@ -687,6 +696,9 @@ const hud0=hud;hud=()=>{hud0();stats();if(G.over&&!G.conv&&G.sz&&!G.sz.done&&Z&&
 fillSelect("szT",nm[Z?.me]||"Detroit Lions");$("szN").onclick=()=>{if($("szN").dataset.ok||!Z){delete $("szN").dataset.ok;$("szN").textContent="Neue Saison";newSeason()}else{$("szN").dataset.ok=1;$("szN").textContent="Wirklich? Alte Saison wird gelöscht"}};
 $("gEsp").onclick=espn;$("gRt").onchange=roster;["gMe","gOp"].forEach(i=>$(i).addEventListener("change",roster));
 document.querySelector('[data-v="sz"]').onclick=()=>{show("sz");season_()};roster();
+{const K={ArrowLeft:[-1,0],a:[-1,0],ArrowRight:[1,0],d:[1,0],ArrowUp:[0,1],w:[0,1],ArrowDown:[0,-1],s:[0,-1]},on=new Set;
+ const upd=()=>{ctl.x=ctl.z=0;on.forEach(k=>{ctl.x+=K[k][0];ctl.z+=K[k][1]})},ok=e=>!$("v-game").hidden&&$("v-game").offsetParent&&!/INPUT|SELECT|TEXTAREA/.test(e.target.tagName);
+ addEventListener("keydown",e=>{if(!ok(e))return;if(e.key===" "){e.preventDefault();$("gSnap").click()}else if(K[e.key]){e.preventDefault();on.add(e.key);upd()}});addEventListener("keyup",e=>{if(on.delete(e.key))upd()})}
 $("gNew").onclick=newGame;
 $("gSnap").onclick=()=>{if(!G||G.over||G.pen||liveSim||(G.mode==="game"&&!chosen))return;const test=G.mode==="test",myO=test||G.poss===0,off=myO?G.me:G.op,def=myO?G.op:G.me;
  const play=myO?$("gPlay").value:cpuPlay(),d=test||G.poss===1?{call:$("gDef").value,dbl:$("gDbl").value}:cpuDef();
@@ -695,7 +707,7 @@ $("gSnap").onclick=()=>{if(!G||G.over||G.pen||liveSim||(G.mode==="game"&&!chosen
  const after=(res,played)=>{let pen=flag(play,res);if(pen&&pen[4]){if(played)pen=null;else{$("gTxt").textContent=enforce(pen,res)+" Down wird wiederholt.";hud();still();books();return}}
   const end=()=>{snd(res.yards>=20||100-G.yl<=res.yards);setTimeout(extras,0);if(test){const t={complete:`${res.yards} Yards gefangen`,inc:"unvollständig",int:"Interception",sack:`Sack, ${res.yards} Yards`,run:`${res.yards} Yards Raumgewinn`,fumble:"Fumble",scramble:`QB-Lauf über ${res.yards} Yards`}[res.type];$("gTxt").textContent=info+": "+t+"."+why(res)}else{settle(play,res,pen,info);if(!G.pen)$("gTxt").textContent+=why(res)}};
   anim={play,...d,res,at:{yl:G.yl,togo:G.togo}};if(played)end();else{$("gTxt").textContent=info+" …";run(anim,end)}};
- noTap=!myO;ctl.x=ctl.z=0;snd();if(!test&&!myO&&play!=="kneel"&&play!=="spike"){$("gTxt").textContent="Du verteidigst: Mit dem Steuerknüppel steuerst du einen Linebacker oder Zonenspieler.";live(isPass(play)?passSim(off,def,play,d.call,d.dbl):runSim(off,def,play,d.call),isPass(play)?"auto":null,r=>after(r,true))}else if(myO&&isRun(play)){$("gTxt").textContent="Lenke den Ballträger mit dem Steuerknüppel.";live(runSim(off,def,play,d.call),null,r=>after(r,true))}else if(myO&&isPass(play)){$("gTxt").textContent="Tippe einen Receiver an, um zu werfen. Grün ist frei, Rot ist gedeckt.";live(passSim(off,def,play,d.call,d.dbl),tgt,r=>after(r,true))}else after(resolve(off,def,play,tgt,d.call,d.dbl))};
+ noTap=!myO;ctl.x=ctl.z=0;snd();if(!test&&!myO&&play!=="kneel"&&play!=="spike"){$("gTxt").textContent="Du verteidigst: Mit dem Steuerknüppel steuerst du einen Linebacker oder Zonenspieler.";live(isPass(play)?passSim(off,def,play,d.call,d.dbl):runSim(off,def,play,d.call),isPass(play)?"auto":null,r=>after(r,true))}else if(myO&&isRun(play)){$("gTxt").textContent="Lenke den Ballträger mit dem Steuerknüppel.";live(runSim(off,def,play,d.call),null,r=>after(r,true))}else if(myO&&isPass(play)){$("gTxt").textContent="Bewege den QB mit dem Knüppel. Tippe einen Receiver an (Grün = frei) oder lauf über die Linie. Dort: Knüppel zurück = Slide.";live(passSim(off,def,play,d.call,d.dbl),tgt,r=>after(r,true))}else after(resolve(off,def,play,tgt,d.call,d.dbl))};
 const why=r=>r.sep==null?"":` (${r.sep>3?"Receiver frei":r.sep>1.6?"leicht gedeckt":"eng gedeckt"}${r.pressure?", unter Druck geworfen":""})`;
 $("gRe").onclick=()=>{if(!anim||G.pen||liveSim)return;cancelAnimationFrame(raf);const now={yl:G.yl,togo:G.togo};Object.assign(G,anim.at);spd=.4;run(anim,()=>{spd=1;Object.assign(G,now);still()})};
 $("g100").onclick=()=>{const play=$("gPlay").value;if(O[play][1]==="Spezial")return;let y=0,good=0,bad=0,big=0;for(let i=0;i<100;i++){const r=resolve(G.me,G.op,play,$("gTgt").value,$("gDef").value,$("gDbl").value);if(r.type==="int"||r.type==="fumble")bad++;else{y+=r.yards;if(r.yards>=4)good++;if(r.yards>=20)big++}}
